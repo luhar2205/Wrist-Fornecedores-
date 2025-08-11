@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrist Fornecedores</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px; /* Ajuste o tamanho da logo conforme necessário */
+            width: auto;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3483fa; /* Mantido o azul para destaque, alinha com a logo */
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #3483fa; /* Azul principal */
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2968c8; /* Azul mais escuro no hover */
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .intro-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .intro-section p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Search and Filters */
+        .search-bar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px; /* Espaço entre input/button e filtros */
+        }
+
+        .search-input {
+            flex-grow: 1; /* Faz o input ocupar o espaço restante */
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #f8f9fa;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3483fa; /* Azul principal no foco */
+            background: white;
+        }
+
+        .search-button {
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #3483fa;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .search-button:hover {
+            background: #2968c8;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 8px 14px;
+            background: #f0f0f0;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #555;
+        }
+
+        .filter-chip.active {
+            background: #3483fa; /* Azul principal para ativo */
+            color: white;
+            border-color: #3483fa;
+        }
+
+        .filter-chip:hover:not(.active) {
+            background: #e0e0e0;
+        }
+
+        /* Segments Grid */
+        .segments-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .segment-section {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .segment-header {
+            background: #f8f9fa;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .segment-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .segment-count {
+            background: #3483fa; /* Azul principal */
+            color: white;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .suppliers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .supplier-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s ease;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .supplier-card:hover {
+            border-color: #3483fa; /* Azul principal no hover */
+            box-shadow: 0 4px 12px rgba(52, 131, 250, 0.1);
+        }
+
+        .supplier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .supplier-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .supplier-info .contact-name {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .supplier-details {
+            margin-bottom: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .detail-item i {
+            width: 14px;
+            text-align: center;
+            color: #999;
+        }
+
+        .whatsapp-btn {
+            background: #25d366; /* WhatsApp Green */
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20ba5a;
+            transform: translateY(-1px);
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .edit-btn, .delete-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .edit-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .delete-btn {
+            background: #ffebeb;
+            color: #e53e3e;
+            border: 1px solid #ffcccc;
+        }
+
+        .delete-btn:hover {
+            background: #ffcccc;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3483fa; /* Azul principal no foco */
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .form-actions .btn {
+            padding: 10px 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-around;
+            }
+            .btn {
+                flex: 1;
+                text-align: center;
+            }
+            .suppliers-grid {
+                grid-template-columns: 1fr;
+            }
+            .filters {
+                justify-content: flex-start;
+            }
+            .modal-content {
+                margin: 20px auto;
+            }
+            .search-input-group {
+                flex-direction: column;
+            }
+            .search-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://i.ibb.co/HpfkvsMj/logonav-fundo-branco.jpg" alt="Wrist Fornecedores Logo">
+                <h1>Wrist Fornecedores</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="addSupplierBtn">
+                    <i class="fas fa-plus"></i> Novo Fornecedor
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Apresentação -->
+        <div class="intro-section">
+            <h2>Grupo de Compras - Wrist boa Praça</h2>
+            <p>Olá! Sou <strong>Harley</strong> do grupo de compras da Wrist boa Praça. Estou auxiliando o <strong>Kildere</strong> e o <strong>Edival</strong> nas compras com fornecedores.</p>
+        </div>
+
+        <!-- Busca e Filtros -->
+        <div class="search-bar">
+            <div class="search-input-group">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar fornecedor, empresa, contato ou produto (ex: frango desfiado bandeja 1kg)...">
+                <button class="search-button" id="searchButton">
+                    <i class="fas fa-search"></i> Pesquisar
+                </button>
+            </div>
+            <div class="filters" id="segmentFilters">
+                <!-- Chips de filtro serão gerados aqui -->
+            </div>
+        </div>
+
+        <!-- Grid de Segmentos -->
+        <div class="segments-grid" id="segmentsGrid">
+            <!-- Segmentos e fornecedores serão inseridos aqui -->
+        </div>
+    </div>
+
+    <!-- Modal Adicionar/Editar -->
+    <div class="modal" id="supplierModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Novo Fornecedor</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="supplierForm">
+                <input type="hidden" id="supplierId">
+                <div class="form-group">
+                    <label for="segmentInput">Segmento</label>
+                    <input type="text" id="segmentInput" placeholder="Ex: Água, Aves, Bovinos" required>
+                </div>
+                <div class="form-group">
+                    <label for="companyNameInput">Nome da Empresa</label>
+                    <input type="text" id="companyNameInput" placeholder="Nome da empresa" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactNameInput">Nome do Contato</label>
+                    <input type="text" id="contactNameInput" placeholder="Nome da pessoa de contato">
+                </div>
+                <div class="form-group">
+                    <label for="phoneInput">Telefone (WhatsApp)</label>
+                    <input type="text" id="phoneInput" placeholder="(XX) XXXXX-XXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="leadTimeInput">Lead Time (Dias)</label>
+                    <input type="number" id="leadTimeInput" placeholder="Ex: 2, 5, 7">
+                </div>
+                <div class="form-group">
+                    <label for="notesInput">Observações (inclua produtos e detalhes relevantes aqui para a busca)</label>
+                    <textarea id="notesInput" rows="3" placeholder="Informações adicionais, ex: 'Vende frango desfiado bandeja 1kg, cortes de aves, ovos'"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Dados de exemplo (preenchidos com base na sua planilha)
+        // O campo 'notes' agora é crucial para a "IA" de busca de produtos.
+        let suppliers = [
+            { id: 1, segment: "Água", company: "Minalba Brasil", contact: "Danielle", phone: "21990318058", leadTime: "5 Dias", notes: "Água mineral em garrafas e galões de 20L." },
+            { id: 2, segment: "Água", company: "Crystal", contact: "Yara", phone: "27999436722", leadTime: "5 Dias", notes: "Água mineral natural, garrafas de 500ml, 1.5L e galões." },
+            { id: 3, segment: "Água", company: "Pedra Azul", contact: "Rafael", phone: "27995196501", leadTime: "2 Dias", notes: "Água mineral com e sem gás, diversos tamanhos." },
+            { id: 4, segment: "Água", company: "Gold", contact: "Jerfferson", phone: "27999409024", leadTime: "2 Dias", notes: "Água mineral de alta qualidade, entrega rápida." },
+            { id: 5, segment: "Água", company: "Coroa", contact: "Fabiano", phone: "27999793226", leadTime: "3 Dias", notes: "Água mineral Coroa, tradicional no mercado." },
+            { id: 6, segment: "Aves", company: "Oi Frango", contact: "Juciara", phone: "27998637752", leadTime: "2 Dias", notes: "Cortes de frango frescos e congelados, peito de frango, coxa e sobrecoxa, frango inteiro." },
+            { id: 7, segment: "Aves", company: "Kifrango", contact: "Caio", phone: "27997798849", leadTime: "2 Dias", notes: "Frango resfriado e congelado, cortes especiais de aves." },
+            { id: 8, segment: "Aves", company: "ED Frango", contact: "Marcio", phone: "27981827061", leadTime: "2 Dias", notes: "Distribuidor de frango e cortes de aves para atacado." },
+            { id: 9, segment: "Aves", company: "Aurora", contact: "Fernando", phone: "27993114691", leadTime: "2 Dias", notes: "Frango, cortes de aves, embutidos de frango, linguiças de frango." },
+            { id: 10, segment: "Aves", company: "BRF", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Frango, cortes de aves, congelados, processados, embutidos, lasanha de frango, nuggets." },
+            { id: 11, segment: "Aves", company: "Copacol", contact: "Rodrigo", phone: "27997157810", leadTime: "7 Dias", notes: "Frango e produtos de aves, linha completa de cortes e processados." },
+            { id: 12, segment: "Azeites e Óleos", company: "Bunge", contact: "Marcio", phone: "27981827061", leadTime: "2 Dias", notes: "Óleo de soja, azeite de oliva, óleos vegetais diversos." },
+            { id: 13, segment: "Azeites e Óleos", company: "Oleo ABC", contact: "Fernando", phone: "27993114691", leadTime: "2 Dias", notes: "Óleos de cozinha, azeites e gorduras vegetais." },
+            { id: 14, segment: "Azeites e Óleos", company: "Liza", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Óleo de soja Liza, azeites e outros óleos culinários." },
+            { id: 15, segment: "Azeites e Óleos", company: "Vitaliv", contact: "Rodrigo", phone: "27997157810", leadTime: "7 Dias", notes: "Linha completa de óleos e azeites saudáveis." },
+            { id: 16, segment: "Bebidas Diversas", company: "Coca-Cola", contact: "Yara", phone: "27999436722", leadTime: "5 Dias", notes: "Refrigerantes Coca-Cola, Fanta, Sprite, sucos e isotônicos." },
+            { id: 17, segment: "Bebidas Diversas", company: "Ambev", contact: "Gabriel", phone: "27992865048", leadTime: "3 Dias", notes: "Cervejas, refrigerantes (Guaraná Antarctica), sucos e chás." },
+            { id: 18, segment: "Bebidas Diversas", company: "Lippaus", contact: "Lano", phone: "27999438798", leadTime: "2 Dias", notes: "Cervejas artesanais e bebidas especiais." },
+            { id: 19, segment: "Biscoitos e Snacks", company: "Pepsico", contact: "Moisés", phone: "27992516151", leadTime: "1 Dias", notes: "Salgadinhos (Cheetos, Doritos, Ruffles), batatas fritas, biscoitos." },
+            { id: 20, segment: "Biscoitos e Snacks", company: "Nestle", contact: "Fernando", phone: "27992532906", leadTime: "3 Dias", notes: "Biscoitos, chocolates, wafers, bolachas, cereais matinais." },
+            { id: 21, segment: "Bomboniere", company: "Nestle", contact: "Fernando", phone: "27992532906", leadTime: "3 Dias", notes: "Chocolates, bombons, doces, balas, chicletes." },
+            { id: 22, segment: "Bomboniere", company: "Comercial DISKPAN", contact: "Julya", phone: "27997896252", leadTime: "1 Dias", notes: "Distribuidor de doces, balas, chicletes e chocolates para bomboniere." },
+            { id: 23, segment: "Bomboniere", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Doces, geleias, molhos, conservas, sobremesas, goiabada." },
+            { id: 24, segment: "Bovinos", company: "Frigorifico Friesul", contact: "Selma", phone: "27999287197", leadTime: "3 Dias", notes: "Carnes bovinas frescas e congeladas, picanha, alcatra, filé mignon, carne moída." },
+            { id: 25, segment: "Bovinos", company: "Frigorifico Frilara", contact: "Marcia", phone: "27999603667", leadTime: "5 Dias", notes: "Cortes especiais de carne bovina, para churrasco e dia a dia." },
+            { id: 26, segment: "Bovinos", company: "Frigorifico Frincarnes", contact: "Victor", phone: "27995045725", leadTime: "2 Dias", notes: "Distribuidor de carnes bovinas de qualidade." },
+            { id: 27, segment: "Bovinos", company: "Dinamica alimentos", contact: "Valdeir", phone: "27999009634", leadTime: "2 Dias", notes: "Carnes bovinas e outros produtos alimentícios." },
+            { id: 28, segment: "Bovinos", company: "Mafrical", contact: "Marcelo", phone: "27992271237", leadTime: "2 Dias", notes: "Frigorífico de carnes bovinas, cortes variados." },
+            { id: 29, segment: "Carnes Exóticas", company: "Frigorifico Palmeira", contact: "Laudelino", phone: "4999117644", leadTime: "7 Dias", notes: "Carnes de caça, carne exótica, javali, cordeiro, pato." },
+            { id: 30, segment: "Carnes Exóticas", company: "Minerva", contact: "Rafael", phone: "27997659518", leadTime: "3 Dias", notes: "Carnes bovinas e algumas opções de carnes exóticas." },
+            { id: 31, segment: "Cervejas", company: "Ambev", contact: "Gabriel", phone: "27992865048", leadTime: "3 Dias", notes: "Cervejas como Skol, Brahma, Antarctica, Budweiser, Stella Artois." },
+            { id: 32, segment: "Cervejas", company: "Lippaus", contact: "Lano", phone: "27999438798", leadTime: "2 Dias", notes: "Cervejas artesanais e especiais, diversos estilos." },
+            { id: 33, segment: "Chips", company: "Pepsico", contact: "Moisés", phone: "27992516151", leadTime: "1 Dias", notes: "Batatas fritas, salgadinhos, chips de milho e outros snacks." },
+            { id: 34, segment: "Congelados e Processados", company: "Casa Viegas", contact: "Casa Viegas", phone: "27999384880", leadTime: "1 Dias", notes: "Salgados congelados, pão de queijo, lasanhas, pizzas congeladas." },
+            { id: 35, segment: "Congelados e Processados", company: "BRF", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Frango congelado, hambúrgueres, linguiças, nuggets, pratos prontos congelados." },
+            { id: 36, segment: "Congelados e Processados", company: "Qualy company", contact: "Lucas", phone: "27981125334", leadTime: "2 Dias", notes: "Margarinas, manteigas e outros produtos congelados." },
+            { id: 37, segment: "Congelados e Processados", company: "Segredos do trigo", contact: "Segredos do trigo", phone: "27981430698", leadTime: "1 Dias", notes: "Massas congeladas, pães, salgados e produtos de panificação." },
+            { id: 38, segment: "Conservas e Enlatados", company: "Raiola", contact: "Rodrigo", phone: "27999925867", leadTime: "10 Dias", notes: "Molho de tomate, extrato de tomate, milho, ervilha, atum, sardinha em lata." },
+            { id: 39, segment: "Conservas e Enlatados", company: "Ole", contact: "Ks Alves", phone: "27981583288", leadTime: "10 Dias", notes: "Molhos, extratos, milho, ervilha, atum, sardinha, conservas diversas." },
+            { id: 40, segment: "Conservas e Enlatados", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Molhos, extratos, milho, ervilha, atum, sardinha, geleias, doces." },
+            { id: 41, segment: "Conservas e Enlatados", company: "Oderich", contact: "Camila", phone: "27981134359", leadTime: "25 Dias", notes: "Conservas de pepino, palmito, azeitona, picles." },
+            { id: 42, segment: "Conservas e Enlatados", company: "Tozzi", contact: "Magali", phone: "21998140908", leadTime: "10 Dias", notes: "Molhos de tomate, extratos e outros enlatados." },
+            { id: 43, segment: "Conservas e Enlatados", company: "Nacom Goya", contact: "Camila", phone: "11974299833", leadTime: "25 Dias", notes: "Produtos latinos, feijão, arroz, molhos e temperos." },
+            { id: 44, segment: "Conservas e Enlatados", company: "Fugini", contact: "Fernando", phone: "16994101140", leadTime: "10 Dias", notes: "Molho de tomate, extratos, milho, ervilha, atum, sardinha, geleias." },
+            { id: 45, segment: "Destilados", company: "Isabel", contact: "Will Farias", phone: "27992575174", leadTime: "", notes: "Vodka, gin, whisky, cachaça, rum e outras bebidas destiladas." },
+            { id: 46, segment: "Embutidos", company: "Cofril", contact: "Marcos", phone: "27996953217", leadTime: "1 Dias", notes: "Linguiças, salsichas, presunto, mortadela, salame, bacon." },
+            { id: 47, segment: "Embutidos", company: "BRF", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Linguiças, salsichas, presunto, mortadela, salame, embutidos de frango e suínos." },
+            { id: 48, segment: "Embutidos", company: "Aurora", contact: "Fernando", phone: "27993114691", leadTime: "2 Dias", notes: "Linguiças, salsichas, presunto, mortadela, salame, embutidos de frango e suínos." },
+            { id: 49, segment: "Embutidos", company: "Fatiados Gourmet", contact: "Luiz", phone: "27981449964", leadTime: "1 Dias", notes: "Presunto fatiado, queijo fatiado, salame fatiado, peito de peru fatiado." },
+            { id: 50, segment: "Embutidos", company: "Saudali", contact: "Josiane", phone: "27998334850", leadTime: "2 Dias", notes: "Linguiças, salsichas, presunto, mortadela, salame, produtos suínos." },
+            { id: 51, segment: "Embutidos", company: "Corella", contact: "Marcio", phone: "27981827061", leadTime: "1 Dias", notes: "Linguiças, salsichas, presunto, mortadela, salame, produtos suínos." },
+            { id: 52, segment: "Espalhaveis", company: "Fugini", contact: "Fernando", phone: "16994101140", leadTime: "10 Dias", notes: "Geleias, doces de leite, requeijão, patês, cremes para pão." },
+            { id: 53, segment: "Espalhaveis", company: "Josepha", contact: "Edmar", phone: "27999773432", leadTime: "3 Dias", notes: "Manteiga, margarina, requeijão cremoso." },
+            { id: 54, segment: "Espalhaveis", company: "Paraíso (Nutella)", contact: "Vitor", phone: "27992584214", leadTime: "7 Dias", notes: "Creme de avelã, Nutella, chocolates para passar no pão." },
+            { id: 55, segment: "Espalhaveis", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Geleias, doces de leite, requeijão, patês, cremes para pão." },
+            { id: 56, segment: "Farináceos", company: "Buaiz Alimentos", contact: "Frank", phone: "27999872932", leadTime: "2 Dias", notes: "Farinha de trigo, farinha de rosca, amido de milho, misturas para bolo." },
+            { id: 57, segment: "Farináceos", company: "Millar", contact: "Mineiro", phone: "27999274134", leadTime: "1 Dias", notes: "Farinha de trigo, farinha de mandioca, fubá." },
+            { id: 58, segment: "Farináceos", company: "Grão mix", contact: "Condimentos Grão mix", phone: "27997048221", leadTime: "1 Dias", notes: "Farinhas especiais, grãos, temperos e especiarias." },
+            { id: 59, segment: "Farináceos", company: "Gimar", contact: "Taty", phone: "27998870439", leadTime: "1 Dias", notes: "Farinhas, grãos, temperos e especiarias." },
+            { id: 60, segment: "Farináceos", company: "Bunge", contact: "Ornesto", phone: "27999955502", leadTime: "25 Dias", notes: "Farinha de trigo, óleos e margarinas." },
+            { id: 61, segment: "Farináceos", company: "LCA", contact: "Gustavo", phone: "27999214173", leadTime: "2 Dias", notes: "Farinha de trigo, farinha de rosca, amido de milho." },
+            { id: 62, segment: "Frios", company: "Cofril", contact: "Marcos", phone: "27996953217", leadTime: "1 Dias", notes: "Presunto, queijo, mortadela, salame, frios fatiados e em peças." },
+            { id: 63, segment: "Frios", company: "BRF", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Presunto, queijo, mortadela, salame, frios fatiados e em peças." },
+            { id: 64, segment: "Frios", company: "Aurora", contact: "Fernando", phone: "27993114691", leadTime: "2 Dias", notes: "Presunto, queijo, mortadela, salame, frios fatiados e em peças." },
+            { id: 65, segment: "Frutas Secas", company: "Grão mix", contact: "Condimentos Grão mix", phone: "27997048221", leadTime: "1 Dias", notes: "Castanhas, amêndoas, uvas passas, damascos, frutas desidratadas." },
+            { id: 66, segment: "Frutas Secas", company: "Gimar", contact: "Taty", phone: "27998870439", leadTime: "1 Dias", notes: "Castanhas, amêndoas, uvas passas, damascos, frutas desidratadas." },
+            { id: 67, segment: "Iogurte", company: "Selita", contact: "Gledson", phone: "27988920434", leadTime: "2 Dias", notes: "Iogurtes, leite fermentado, bebidas lácteas, diversos sabores." },
+            { id: 68, segment: "Iogurte", company: "Tata", contact: "Cleber Machado", phone: "279979341330", leadTime: "1 Dias", notes: "Iogurtes e produtos lácteos." },
+            { id: 69, segment: "Iogurte", company: "Montesion", contact: "Raphael", "phone": "27995163905", leadTime: "2 Dias", notes: "Iogurtes naturais e com frutas." },
+            { id: 70, segment: "Iogurte", company: "Porto Alegre", contact: "Magno", phone: "3171166003", leadTime: "3 Dias", notes: "Iogurtes, leite fermentado, bebidas lácteas." },
+            { id: 71, segment: "Isotônico", company: "Coca-Cola", contact: "Yara", phone: "27999436722", leadTime: "5 Dias", notes: "Isotônicos como Powerade e Gatorade." },
+            { id: 72, segment: "Leite", company: "Selita", contact: "Gledson", phone: "27988920434", leadTime: "2 Dias", notes: "Leite integral, desnatado, semidesnatado, leite em pó." },
+            { id: 73, segment: "Leite", company: "Damare", contact: "Frank", phone: "28999514100", leadTime: "2 Dias", notes: "Leite integral, desnatado, semidesnatado." },
+            { id: 74, segment: "Leite", company: "Porto Alegre", contact: "Magno", phone: "3171166003", leadTime: "3 Dias", notes: "Leite integral, desnatado, semidesnatado, leite em pó." },
+            { id: 75, segment: "Manteigas e Margarinas", company: "Selita", contact: "Gledson", phone: "27988920434", leadTime: "2 Dias", notes: "Manteiga, margarina, creme vegetal." },
+            { id: 76, segment: "Manteigas e Margarinas", company: "Damare", contact: "Frank", phone: "28999514100", leadTime: "2 Dias", notes: "Manteiga, margarina, creme vegetal." },
+            { id: 77, segment: "Manteigas e Margarinas", company: "Porto Alegre", contact: "Magno", phone: "3171166003", leadTime: "3 Dias", notes: "Manteiga, margarina, creme vegetal." },
+            { id: 78, segment: "Manteigas e Margarinas", company: "Tata", contact: "Cleber Machado", phone: "279979341330", leadTime: "1 Dias", notes: "Manteiga, margarina, creme vegetal." },
+            { id: 79, segment: "Manteigas e Margarinas", company: "BRF", contact: "Alexandre", phone: "27992388626", leadTime: "3 Dias", notes: "Margarina Qualy, manteiga e outros produtos." },
+            { id: 80, segment: "Massas", company: "Elsons (Nissin)", contact: "Evelim", phone: "27992721302", leadTime: "3 Dias", notes: "Macarrão instantâneo (miojo), massas secas, espaguete, parafuso." },
+            { id: 81, segment: "Massas", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Massas secas, molhos para massa, extratos." },
+            { id: 82, segment: "Matinais", company: "Três Corações", contact: "Edson", phone: "27992538774", leadTime: "2 Dias", notes: "Café em pó, café solúvel, cappuccino, misturas para café." },
+            { id: 83, segment: "Matinais", company: "Nestle", contact: "Fernando", phone: "27992532906", leadTime: "3 Dias", notes: "Cereais matinais, café, leite em pó, achocolatados." },
+            { id: 84, segment: "Matinais", company: "Towa Mercearia", contact: "Sheslla", phone: "11913574648", leadTime: "7 Dias", notes: "Cereais matinais, café, leite em pó, achocolatados, produtos orientais." },
+            { id: 85, segment: "Mercearia", company: "Grão mix", contact: "Condimentos Grão mix", phone: "27997048221", leadTime: "1 Dias", notes: "Arroz, feijão, açúcar, sal, farinha, temperos, grãos diversos." },
+            { id: 86, segment: "Mercearia", company: "Gimar", contact: "Taty", phone: "27998870439", leadTime: "1 Dias", notes: "Arroz, feijão, açúcar, sal, farinha, temperos, grãos diversos." },
+            { id: 87, segment: "Mercearia", company: "Distrimax", contact: "Rodrigo", phone: "27992481773", leadTime: "1 Dias", notes: "Distribuidor de produtos de mercearia em geral." },
+            { id: 88, segment: "Mercearia", company: "Melbras", contact: "Leicia", phone: "3197043785", leadTime: "10 Dias", notes: "Mel, produtos naturais, mercearia." },
+            { id: 89, segment: "Mercearia", company: "Nestle", contact: "Fernando", phone: "27992532906", leadTime: "3 Dias", notes: "Leite em pó, achocolatado, café, cereal, mercearia em geral." },
+            { id: 90, segment: "Mercearia", company: "Produtos JUJU", contact: "Vitor", phone: "27999423083", leadTime: "1 Dias", notes: "Produtos de limpeza, higiene pessoal, mercearia." },
+            { id: 91, segment: "Mercearia", company: "Comercial DISKPAN", contact: "Julya", phone: "27997896252", leadTime: "1 Dias", notes: "Doces, balas, chicletes, chocolates, bomboniere, mercearia." },
+            { id: 92, segment: "Molhos", company: "Riola", contact: "Rodrigo", phone: "27999925867", leadTime: "10 Dias", notes: "Molho de tomate, ketchup, maionese, mostarda, molho shoyu." },
+            { id: 93, segment: "Molhos", company: "Ole", contact: "Ks Alves", phone: "27981583288", leadTime: "10 Dias", notes: "Molho de tomate, ketchup, maionese, mostarda, molho shoyu." },
+            { id: 94, segment: "Molhos", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Molho de tomate, ketchup, maionese, mostarda, molho shoyu." },
+            { id: 95, segment: "Molhos", company: "Oderich", contact: "Camila", phone: "27981134359", leadTime: "25 Dias", notes: "Molhos diversos, conservas." },
+            { id: 96, segment: "Molhos", company: "Tozzi", contact: "Magali", phone: "21998140908", leadTime: "10 Dias", notes: "Molhos de tomate, extratos." },
+            { id: 97, segment: "Molhos", company: "Nacom Goya", contact: "Camila", phone: "11974299833", leadTime: "25 Dias", notes: "Molhos latinos, temperos." },
+            { id: 98, segment: "Molhos", company: "Fugini", contact: "Fernando", phone: "16994101140", leadTime: "10 Dias", notes: "Molho de tomate, ketchup, maionese, mostarda, molho shoyu." },
+            { id: 99, segment: "Ovos", company: "Kerovos", contact: "Olailson", phone: "27998673628", leadTime: "5 Dias", notes: "Ovos brancos, ovos vermelhos, ovos caipiras, bandeja de ovos." },
+            { id: 100, segment: "Pães e Torradas", company: "Dpp distribuidora", contact: "Carla", phone: "27998182862", leadTime: "2 Dias", notes: "Pão de forma, pão francês, torradas, pão de hambúrguer, pão de hot dog." },
+            { id: 101, segment: "Pescados", company: "Atacadão do Peixe", contact: "Rayssa", phone: "22997594351", leadTime: "5 Dias", notes: "Peixe fresco, salmão, tilápia, bacalhau, frutos do mar congelados." },
+            { id: 102, segment: "Pescados", company: "Fisahes", contact: "Simone", phone: "28981220141", leadTime: "7 Dias", notes: "Peixe fresco, salmão, tilápia, bacalhau, frutos do mar congelados." },
+            { id: 103, segment: "Polpa de Fruta Congelada", company: "K2 Distribuidora", contact: "Bruna", phone: "27996279638", leadTime: "1", notes: "Polpa de fruta congelada, açaí, sucos naturais." },
+            { id: 104, segment: "Produtos Orientais", company: "Towa Mercearia", contact: "Sheslla", phone: "11913574648", leadTime: "7 Dias", notes: "Molho shoyu, macarrão instantâneo oriental, algas, temperos orientais, arroz japonês." },
+            { id: 105, segment: "Produtos Orientais", company: "Grão mix", contact: "Condimentos Grão mix", phone: "27997048221", leadTime: "1 Dias", notes: "Temperos orientais, especiarias, grãos." },
+            { id: 106, segment: "Produtos Orientais", company: "Gimar", contact: "Taty", phone: "27998870439", leadTime: "1 Dias", notes: "Temperos orientais, especiarias, grãos." },
+            { id: 107, segment: "Queijo e Requeijão", company: "Selita", contact: "Gledson", phone: "27988920434", leadTime: "2 Dias", notes: "Queijos (mussarela, prato, minas), requeijão cremoso, queijo ralado." },
+            { id: 108, segment: "Queijo e Requeijão", company: "Damare", contact: "Frank", phone: "28999514100", leadTime: "2 Dias", notes: "Queijos (mussarela, prato, minas), requeijão cremoso." },
+            { id: 109, segment: "Queijo e Requeijão", company: "Tata", contact: "Cleber Machado", phone: "279979341330", leadTime: "1 Dias", notes: "Queijos (mussarela, prato, minas), requeijão cremoso." },
+            { id: 110, segment: "Queijo e Requeijão", company: "Porto Alegre", contact: "Magno", phone: "3171166003", leadTime: "3 Dias", notes: "Queijos (mussarela, prato, minas), requeijão cremoso." },
+            { id: 111, segment: "Refrigerantes", company: "Coca-Cola", contact: "Yara", phone: "27999436722", leadTime: "5 Dias", notes: "Refrigerantes Coca-Cola, Fanta, Sprite, Kuat." },
+            { id: 112, segment: "Refrigerantes", company: "Ambev", contact: "Gabriel", phone: "27992865048", leadTime: "3 Dias", notes: "Refrigerantes Guaraná Antarctica, Soda Limonada." },
+            { id: 113, segment: "Refrigerantes", company: "Lippaus", contact: "Lano", phone: "27999438798", leadTime: "2 Dias", notes: "Refrigerantes diversos, sucos." },
+            { id: 114, segment: "Sobremesa", company: "Predilecta", contact: "Gabrieli", phone: "1635040055", leadTime: "10 Dias", notes: "Doces de frutas, geleias, compotas, goiabada, pudim." },
+            { id: 115, segment: "Sobremesa", company: "Buaiz Alimentos", contact: "Frank", phone: "27999872932", leadTime: "2 Dias", notes: "Misturas para bolo, pudim, sobremesas prontas." },
+            { id: 116, segment: "Sorvetes", company: "Las paletitas", contact: "Demanoel", phone: "27997557479", leadTime: "2 Dias", notes: "Sorvetes, picolés, paletas mexicanas." },
+            { id: 117, segment: "Sorvetes", company: "Tropicalia", contact: "Giovana", phone: "27981582682", leadTime: "1 Dias", notes: "Sorvetes, picolés, açaí." },
+            { id: 118, segment: "Sucos", company: "Bela Ischia", contact: "", phone: "", leadTime: "", notes: "Sucos de caixinha, sucos concentrados, néctares." },
+            { id: 119, segment: "Sucos", company: "Raiola", contact: "Rodrigo", phone: "27999925867", leadTime: "10 Dias", notes: "Sucos de caixinha, sucos concentrados, néctares." },
+            { id: 120, segment: "Suínos", company: "Cofril", contact: "Marcos", phone: "27996953217", leadTime: "1 Dias", notes: "Carnes suínas frescas e congeladas, linguiça de porco, costela, pernil, bacon." },
+            { id: 121, segment: "Suínos", company: "Saudali", contact: "Josiane", phone: "27998334850", leadTime: "2 Dias", notes: "Carnes suínas frescas e congeladas, linguiça de porco, costela, pernil, bacon." },
+            { id: 122, segment: "Suínos", company: "Swine", contact: "Arlindo", phone: "27997201301", leadTime: "2 Dias", notes: "Carnes suínas frescas e congeladas, linguiça de porco, costela, pernil, bacon." },
+            { id: 123, segment: "Suínos", company: "Suinco", contact: "Cabidele", phone: "27999339925", leadTime: "3 Dias", notes: "Carnes suínas frescas e congeladas, linguiça de porco, costela, pernil, bacon." },
+            { id: 124, segment: "Suínos", company: "Frigorifico Corella", contact: "Marcio", phone: "27981827061", leadTime: "2 Dias", notes: "Carnes suínas frescas e congeladas, linguiça de porco, costela, pernil, bacon." },
+            { id: 125, segment: "Temperos", company: "Grão mix", contact: "Condimentos Grão mix", phone: "27997048221", leadTime: "1 Dias", notes: "Temperos, especiarias, pimenta, orégano, alho, sal temperado." },
+            { id: 126, segment: "Temperos", company: "Gimar", contact: "Taty", phone: "27998870439", leadTime: "1 Dias", notes: "Temperos, especiarias, pimenta, orégano, alho, sal temperado." },
+        ];
+
+        let currentFilter = 'all';
+        let nextId = suppliers.length > 0 ? Math.max(...suppliers.map(s => s.id)) + 1 : 1;
+
+        // Funções que precisam ser acessíveis globalmente (chamadas diretamente do HTML)
+        function formatPhoneNumber(phoneNumber) {
+            const cleaned = ('' + phoneNumber).replace(/\D/g, '');
+            const match = cleaned.match(/^(\d{2})(\d{5})(\d{4})$/);
+            if (match) {
+                return `(${match[1]}) ${match[2]}-${match[3]}`;
+            }
+            const matchShort = cleaned.match(/^(\d{2})(\d{4})(\d{4})$/);
+            if (matchShort) {
+                return `(${matchShort[1]}) ${matchShort[2]}-${matchShort[3]}`;
+            }
+            return phoneNumber; // Retorna o original se não conseguir formatar
+        }
+
+        function openModal() {
+            document.getElementById('supplierModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('supplierModal').style.display = 'none';
+            document.getElementById('supplierForm').reset(); // Limpa o formulário
+            document.getElementById('supplierId').value = ''; // Limpa o ID para garantir que seja uma adição nova
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Novo Fornecedor';
+            openModal();
+        }
+
+        function editSupplier(id) {
+            const supplier = suppliers.find(s => s.id === id);
+            if (supplier) {
+                document.getElementById('modalTitle').textContent = 'Editar Fornecedor';
+                document.getElementById('supplierId').value = supplier.id;
+                document.getElementById('segmentInput').value = supplier.segment;
+                document.getElementById('companyNameInput').value = supplier.company;
+                document.getElementById('contactNameInput').value = supplier.contact;
+                document.getElementById('phoneInput').value = supplier.phone;
+                document.getElementById('leadTimeInput').value = supplier.leadTime;
+                document.getElementById('notesInput').value = supplier.notes;
+                openModal();
+            }
+        }
+
+        function deleteSupplier(id) {
+            if (confirm('Tem certeza que deseja excluir este fornecedor?')) {
+                suppliers = suppliers.filter(s => s.id !== id);
+                renderSuppliers();
+            }
+        }
+
+        function filterBySegment(segment) {
+            currentFilter = segment;
+            renderSuppliers();
+            renderFilterChips(); // Re-renderiza para atualizar o estado 'active'
+        }
+
+        // Função principal de renderização e filtragem
+        function renderSuppliers() {
+            const segmentsGrid = document.getElementById('segmentsGrid');
+            segmentsGrid.innerHTML = '';
+
+            const searchInputValue = document.getElementById('searchInput').value.toLowerCase().trim();
+            const searchTerms = searchInputValue.replace(/[^\w\s]/gi, '').split(/\s+/).filter(term => term.length > 0);
+
+            let filteredAndScoredSuppliers = [];
+
+            if (searchTerms.length > 0) {
+                suppliers.forEach(supplier => {
+                    let score = 0;
+                    const searchableText = (
+                        (supplier.company || '') + ' ' +
+                        (supplier.contact || '') + ' ' +
+                        (supplier.segment || '') + ' ' +
+                        (supplier.notes || '') + ' ' +
+                        (supplier.phone || '')
+                    ).toLowerCase();
+
+                    searchTerms.forEach(term => {
+                        if (searchableText.includes(term)) {
+                            score++;
+                        }
+                    });
+
+                    if (score > 0) {
+                        filteredAndScoredSuppliers.push({ supplier, score });
+                    }
+                });
+
+                if (currentFilter !== 'all') {
+                    filteredAndScoredSuppliers = filteredAndScoredSuppliers.filter(item => item.supplier.segment === currentFilter);
+                }
+
+                filteredAndScoredSuppliers.sort((a, b) => {
+                    if (b.score !== a.score) {
+                        return b.score - a.score;
+                    }
+                    return a.supplier.company.localeCompare(b.supplier.company);
+                });
+
+                filteredAndScoredSuppliers = filteredAndScoredSuppliers.map(item => item.supplier);
+
+            } else {
+                filteredAndScoredSuppliers = suppliers.filter(supplier =>
+                    currentFilter === 'all' || supplier.segment === currentFilter
+                ).sort((a, b) => {
+                    if (a.segment !== b.segment) {
+                        return a.segment.localeCompare(b.segment);
+                    }
+                    return a.company.localeCompare(b.company);
+                });
+            }
+
+            const groupedSuppliers = filteredAndScoredSuppliers.reduce((acc, supplier) => {
+                if (!acc[supplier.segment]) {
+                    acc[supplier.segment] = [];
+                }
+                acc[supplier.segment].push(supplier);
+                return acc;
+            }, {});
+
+            const sortedSegments = Object.keys(groupedSuppliers).sort();
+
+            if (sortedSegments.length === 0) {
+                segmentsGrid.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Nenhum fornecedor encontrado com os critérios de busca ou neste segmento.</p>';
+                return;
+            }
+
+            sortedSegments.forEach(segment => {
+                const segmentSection = document.createElement('div');
+                segmentSection.className = 'segment-section';
+                segmentSection.innerHTML = `
+                    <div class="segment-header">
+                        <h2 class="segment-title">
+                            <i class="fas fa-folder"></i> ${segment}
+                        </h2>
+                        <span class="segment-count">${groupedSuppliers[segment].length}</span>
+                    </div>
+                    <div class="suppliers-grid">
+                        ${groupedSuppliers[segment].map(supplier => `
+                            <div class="supplier-card">
+                                <div>
+                                    <div class="supplier-header">
+                                        <div class="supplier-info">
+                                            <h3>${supplier.company}</h3>
+                                            ${supplier.contact ? `<span class="contact-name">Contato: ${supplier.contact}</span>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="supplier-details">
+                                        <div class="detail-item">
+                                            <i class="fas fa-phone"></i> ${formatPhoneNumber(supplier.phone)}
+                                        </div>
+                                        ${supplier.leadTime ? `<div class="detail-item">
+                                            <i class="fas fa-clock"></i> Lead Time: ${supplier.leadTime}
+                                        </div>` : ''}
+                                        ${supplier.notes ? `<div class="detail-item">
+                                            <i class="fas fa-sticky-note"></i> ${supplier.notes}
+                                        </div>` : ''}
+                                    </div>
+                                </div>
+                                <div>
+                                    <a href="https://wa.me/55${supplier.phone.replace(/\D/g, '')}?text=Olá! Meu nome é Harley, sou do grupo de compras da Westuboa Praça. Estou auxiliando o Kildere e o Edival. Gostaria de fazer alguns pedidos com vocês." target="_blank" class="whatsapp-btn">
+                                        <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                                    </a>
+                                    <div class="edit-actions">
+                                        <button class="edit-btn" data-id="${supplier.id}">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </button>
+                                        <button class="delete-btn" data-id="${supplier.id}">
+                                            <i class="fas fa-trash"></i> Excluir
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                segmentsGrid.appendChild(segmentSection);
+            });
+
+            renderFilterChips();
+
+            // Adiciona event listeners para os botões de editar e excluir após a renderização
+            document.querySelectorAll('.edit-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const id = parseInt(event.currentTarget.dataset.id);
+                    editSupplier(id);
+                });
+            });
+
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const id = parseInt(event.currentTarget.dataset.id);
+                    deleteSupplier(id);
+                });
+            });
+        }
+
+        function renderFilterChips() {
+            const segmentFilters = document.getElementById('segmentFilters');
+            segmentFilters.innerHTML = '';
+
+            const allSegments = new Set(suppliers.map(s => s.segment));
+            const sortedSegments = Array.from(allSegments).sort();
+
+            const allChip = document.createElement('div');
+            allChip.className = `filter-chip ${currentFilter === 'all' ? 'active' : ''}`;
+            allChip.textContent = 'Todos';
+            // Usando addEventListener para o chip "Todos"
+            allChip.addEventListener('click', () => filterBySegment('all'));
+            segmentFilters.appendChild(allChip);
+
+            sortedSegments.forEach(segment => {
+                const chip = document.createElement('div');
+                chip.className = `filter-chip ${currentFilter === segment ? 'active' : ''}`;
+                chip.textContent = segment;
+                // Usando addEventListener para os chips de segmento
+                chip.addEventListener('click', () => filterBySegment(segment));
+                segmentFilters.appendChild(chip);
+            });
+        }
+
+        // Event Listener para o formulário de adicionar/editar
+        document.getElementById('supplierForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('supplierId').value ? parseInt(document.getElementById('supplierId').value) : null;
+            const segment = document.getElementById('segmentInput').value.trim();
+            const company = document.getElementById('companyNameInput').value.trim();
+            const contact = document.getElementById('contactNameInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim().replace(/\D/g, '');
+            const leadTime = document.getElementById('leadTimeInput').value.trim();
+            const notes = document.getElementById('notesInput').value.trim();
+
+            if (!segment || !company || !phone) {
+                alert('Segmento, Nome da Empresa e Telefone são campos obrigatórios.');
+                return;
+            }
+
+            if (id) {
+                const index = suppliers.findIndex(s => s.id === id);
+                if (index !== -1) {
+                    suppliers[index] = { id, segment, company, contact, phone, leadTime, notes };
+                }
+            } else {
+                suppliers.push({
+                    id: nextId++,
+                    segment,
+                    company,
+                    contact,
+                    phone,
+                    leadTime,
+                    notes
+                });
+            }
+
+            closeModal();
+            renderSuppliers();
+        });
+
+        // Inicializar a renderização e anexar eventos ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSuppliers(); // Renderiza os fornecedores inicialmente
+
+            // Anexa eventos aos elementos principais
+            document.getElementById('addSupplierBtn').addEventListener('click', openAddModal);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+
+            searchInput.addEventListener('input', renderSuppliers); // Pesquisa em tempo real
+            searchInput.addEventListener('keydown', (event) => { // Pesquisa ao pressionar Enter
+                if (event.key === 'Enter') {
+                    renderSuppliers();
+                }
+            });
+            searchButton.addEventListener('click', renderSuppliers); // Pesquisa ao clicar no botão
+        });
+    </script>
+</body>
+</html>
